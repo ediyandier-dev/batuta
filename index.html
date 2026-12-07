@@ -210,18 +210,19 @@ footer{padding:36px 0 110px;text-align:center;color:var(--ink2);font-size:14px}
   <div class="wrap">
     <div class="center reveal">
       <span class="eyebrow">Así se ve por dentro</span>
-      <h2>Tu panel de dirección. Y el de tus profesores.</h2>
-      <p class="sub">Tú lo controlas todo desde el ordenador o el móvil. Cada profesor ve solo lo suyo.</p>
+      <h2>Tu web, tu panel de dirección y el de tus profesores.</h2>
+      <p class="sub">Las familias te encuentran en tu web. Tú lo controlas todo desde el panel. Cada profesor ve solo lo suyo.</p>
       <div class="stabs" role="tablist">
         <button class="on" data-img="img/admin-inicio.webp" data-cap="Resumen del mes: cobrado, pendiente y avisos">Inicio</button>
         <button data-img="img/admin-facturas.webp" data-cap="Facturas y recordatorios de pago por WhatsApp">Facturas</button>
         <button data-img="img/admin-clases.webp" data-cap="Calendario con confirmación de asistencia">Clases</button>
+        <button data-img="img/web.webp" data-cap="La web de tu escuela, con reseñas y reserva de primera clase por WhatsApp" data-bar="Web de la escuela">🌐 Web</button>
       </div>
     </div>
     <div class="show-grid">
       <div class="reveal">
         <div class="browser">
-          <div class="bbar"><i></i><i></i><i></i><span>Panel de dirección</span></div>
+          <div class="bbar"><i></i><i></i><i></i><span id="showBar">Panel de dirección</span></div>
           <img id="showImg" src="img/admin-inicio.webp" alt="Panel de dirección de Batuta" width="1600" height="1000" loading="lazy">
         </div>
         <p class="cap" id="showCap">Resumen del mes: cobrado, pendiente y avisos</p>
@@ -262,7 +263,7 @@ footer{padding:36px 0 110px;text-align:center;color:var(--ink2);font-size:14px}
       <div class="feat reveal"><div class="ic" style="background:#E6F0FF">📅</div><h3>Calendario que se repite</h3><p>Las clases semanales se crean solas cada mes. Las clases sueltas, aparte y sin líos.</p></div>
       <div class="feat reveal"><div class="ic" style="background:#FDE7E7">💶</div><h3>Pago a profesores, calculado</h3><p>Cada profesor con su porcentaje. La app te dice cuánto le toca y qué parte es de la escuela.</p></div>
       <div class="feat reveal"><div class="ic" style="background:#F2EEE6">🎹</div><h3>Portal del profesor</h3><p>Cada profesor entra con su código y ve sus alumnos, sus clases y lo que va a cobrar. Nada más.</p></div>
-      <div class="feat reveal"><div class="ic" style="background:var(--violet-soft)">🌐</div><h3>Web de tu escuela incluida</h3><p>Una web bonita con tu horario, tus instrumentos, reseñas y botón de WhatsApp. Con tu propio dominio.</p></div>
+      <div class="feat reveal"><div class="ic" style="background:var(--violet-soft)">🌐</div><h3>Web de tu escuela incluida</h3><p>Con tu horario, tus instrumentos, reseñas y reserva de primera clase por WhatsApp. Con tu propio dominio. <a href="demo/web/" target="_blank" rel="noopener" style="color:var(--violet);font-weight:700">Ver ejemplo →</a></p></div>
       <div class="feat reveal"><div class="ic" style="background:#E2F6EA">📲</div><h3>Se instala en el móvil</h3><p>Se abre desde el navegador y se añade a la pantalla de inicio como una app más. Sin tiendas.</p></div>
       <div class="feat reveal"><div class="ic" style="background:#FFF1DB">🔒</div><h3>Datos protegidos</h3><p>Solo tú ves los datos de tus alumnos. Las familias y profesores solo ven lo suyo, con enlace privado.</p></div>
     </div>
@@ -331,8 +332,9 @@ document.querySelectorAll(".stabs button").forEach(b => b.addEventListener("clic
   document.querySelectorAll(".stabs button").forEach(x => x.classList.toggle("on", x === b));
   document.getElementById("showImg").src = b.dataset.img;
   document.getElementById("showCap").textContent = b.dataset.cap;
+  document.getElementById("showBar").textContent = b.dataset.bar || "Panel de dirección";
 }));
-["img/admin-facturas.webp","img/admin-clases.webp"].forEach(u => { const i = new Image(); i.src = u; });
+["img/admin-facturas.webp","img/admin-clases.webp","img/web.webp"].forEach(u => { const i = new Image(); i.src = u; });
 document.getElementById("y").textContent = new Date().getFullYear();
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
