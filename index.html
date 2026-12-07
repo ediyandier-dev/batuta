@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batuta · La app para dirigir tu escuela de música</title>
+<meta name="description" content="Alumnos, cobros, facturas por WhatsApp, confirmación de clases y pago a profesores. Todo en una app hecha para escuelas de música.">
+<meta property="og:title" content="Batuta · Dirige tu escuela, no el papeleo">
+<meta property="og:description" content="La app de gestión hecha para escuelas de música. Pide tu demo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171433'/%3E%3Cpath d='M18 48 L46 16' stroke='%23FFB347' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='48' r='6' fill='%23FFB347'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#171433; --ink2:#4a4766; --bg:#FBFAF7; --card:#fff; --line:#ECE9F3;
+  --violet:#654EE6; --violet-soft:#EFEBFF; --amber:#FFB347; --green:#1FA855;
+  --r:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;border-radius:999px;padding:15px 26px;font-size:16px;transition:transform .15s, box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-wa{background:var(--green);color:#fff;box-shadow:0 10px 24px -10px rgba(31,168,85,.7)}
+.btn-ghost{border:2px solid var(--line);background:#fff}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(251,250,247,.85);backdrop-filter:blur(10px);border-bottom:1px solid transparent}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.02em}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--ink);display:grid;place-items:center}
+.logo i svg{width:20px;height:20px}
+nav .btn{padding:10px 18px;font-size:14px}
+
+/* hero */
+.hero{padding:64px 0 40px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.tag{display:inline-block;background:var(--violet-soft);color:var(--violet);font-weight:700;font-size:13px;padding:7px 14px;border-radius:999px;margin-bottom:20px}
+h1{font-size:clamp(38px,5.6vw,62px);line-height:1.04;letter-spacing:-.035em;font-weight:800}
+h1 em{font-style:normal;color:var(--violet);position:relative}
+h1 em::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:10px;background:var(--amber);opacity:.45;z-index:-1;border-radius:4px}
+.lead{font-size:19px;color:var(--ink2);margin:22px 0 30px;max-width:520px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.small{font-size:13.5px;color:var(--ink2);margin-top:14px}
+
+/* phone mockup */
+.stage{position:relative;display:flex;justify-content:center}
+.blob{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#d9d1ff,transparent 65%),radial-gradient(circle at 70% 70%,#ffe0b5,transparent 60%);filter:blur(10px);top:50%;left:50%;transform:translate(-50%,-50%)}
+.phone{position:relative;width:290px;border-radius:38px;background:#111;padding:10px;box-shadow:0 40px 80px -30px rgba(23,20,51,.55)}
+.screen{border-radius:30px;background:#F3F2F8;overflow:hidden;min-height:540px}
+.sc-top{background:var(--violet);color:#fff;padding:26px 18px 18px}
+.sc-top small{opacity:.8;font-size:12px}
+.sc-top b{display:block;font-size:20px;margin-top:2px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.kpi{background:rgba(255,255,255,.16);border-radius:12px;padding:9px 10px;font-size:11px}
+.kpi strong{display:block;font-size:16px}
+.sc-body{padding:14px}
+.sc-title{font-size:12px;font-weight:700;color:var(--ink2);margin:6px 2px 8px;text-transform:uppercase;letter-spacing:.06em}
+.row{background:#fff;border-radius:14px;padding:11px 12px;display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:13px}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;color:#fff;flex:none}
+.row .meta{flex:1;line-height:1.25}
+.row .meta span{display:block;font-size:11px;color:var(--ink2)}
+.pill{font-size:10.5px;font-weight:700;padding:4px 8px;border-radius:999px}
+.ok{background:#E2F6EA;color:#14843F}.wait{background:#FFF1DB;color:#B86A00}.no{background:#FDE7E7;color:#C23A3A}
+.float{position:absolute;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 18px 40px -18px rgba(23,20,51,.35);font-size:13px;font-weight:600;display:flex;gap:10px;align-items:center}
+.float .ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none}
+.f1{left:-60px;top:-18px}.f2{right:-40px;bottom:-14px}
+.stage{text-align:left}
+
+/* sections */
+section{padding:76px 0}
+.eyebrow{color:var(--violet);font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.1;margin:10px 0 14px;font-weight:800}
+.sub{color:var(--ink2);font-size:18px;max-width:640px}
+.center{text-align:center}.center .sub{margin:0 auto}
+
+.pain{background:var(--ink);color:#fff;border-radius:32px;margin:0 16px}
+.pain .sub{color:#c9c6e0}
+.pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.pain-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:24px}
+.pain-card .x{font-size:26px}
+.pain-card b{display:block;margin:10px 0 6px;font-size:17px}
+.pain-card p{color:#c9c6e0;font-size:15px}
+
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:transform .2s, box-shadow .2s}
+.feat:hover{transform:translateY(-4px);box-shadow:0 24px 40px -28px rgba(23,20,51,.4)}
+.feat .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;margin-bottom:16px}
+.feat h3{font-size:18px;letter-spacing:-.01em;margin-bottom:6px}
+.feat p{color:var(--ink2);font-size:15px}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px;counter-reset:s}
+.step{position:relative;padding:28px 24px;border-radius:var(--r);background:#fff;border:1px solid var(--line)}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-18px;left:24px;width:40px;height:40px;border-radius:12px;background:var(--amber);font-weight:800;display:grid;place-items:center;font-size:18px}
+.step h3{margin:10px 0 6px;font-size:18px}
+.step p{color:var(--ink2);font-size:15px}
+
+.who{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}
+.who span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:600;font-size:15px}
+
+.faq{max-width:760px;margin:40px auto 0}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;color:var(--violet);line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--ink2);margin-top:10px;font-size:15.5px}
+
+.final{background:linear-gradient(135deg,var(--violet),#3E2BB8);color:#fff;border-radius:32px;margin:0 16px;text-align:center;padding:80px 22px}
+.final h2{color:#fff}
+.final .sub{color:#E3DEFF;margin:0 auto 30px}
+
+footer{padding:36px 0 110px;text-align:center;color:var(--ink2);font-size:14px}
+
+.wa-fab{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(31,168,85,.8)}
+.wa-fab svg{width:30px;height:30px}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.btn,.feat{transition:none}}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;text-align:center}
+  .lead{margin-left:auto;margin-right:auto}
+  .cta-row{justify-content:center}
+  .stage{margin-top:20px}
+  .pain-grid,.feat-grid,.steps{grid-template-columns:1fr}
+  .steps{gap:30px}
+  .f1{left:0;top:-22px}.f2{right:0;bottom:-22px}
+  nav .btn span{display:none}
+}
+@media (max-width:420px){.phone{width:260px}.float{font-size:12px;padding:10px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo"><i><svg viewBox="0 0 24 24" fill="none"><path d="M6 19 L19 5" stroke="#FFB347" stroke-width="2.6" stroke-linecap="round"/><circle cx="6" cy="19" r="2.6" fill="#FFB347"/></svg></i>Batuta</a>
+    <a class="btn btn-wa wa" href="#"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg><span>Pide tu demo</span></a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">🎼 Hecha para escuelas de música</span>
+      <h1>Dirige tu escuela.<br><em>No el papeleo.</em></h1>
+      <p class="lead">Alumnos, cobros, facturas por WhatsApp, confirmación de clases y pago a profesores. Todo en una app que abres desde el móvil.</p>
+      <div class="cta-row">
+        <a class="btn btn-wa wa" href="#"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Pide tu demo</a>
+        <a class="btn btn-ghost" href="#funciones">Ver qué hace</a>
+      </div>
+      <p class="small">Te la enseñamos funcionando en una escuela real. Sin compromiso.</p>
+    </div>
+
+    <div class="stage" aria-hidden="true">
+      <div class="blob"></div>
+      <div class="phone">
+        <div class="screen">
+          <div class="sc-top">
+            <small>Diciembre</small>
+            <b>Hola 👋</b>
+            <div class="kpis">
+              <div class="kpi">Cobrado<strong>✔ al día</strong></div>
+              <div class="kpi">Clases hoy<strong>6</strong></div>
+            </div>
+          </div>
+          <div class="sc-body">
+            <div class="sc-title">Clases de hoy</div>
+            <div class="row"><div class="av" style="background:#654EE6">LM</div><div class="meta">Lucía · Piano<span>17:00 · Individual</span></div><span class="pill ok">Asistirá</span></div>
+            <div class="row"><div class="av" style="background:#E07A2F">PG</div><div class="meta">Pablo · Guitarra<span>18:00 · Grupal</span></div><span class="pill wait">Pendiente</span></div>
+            <div class="row"><div class="av" style="background:#1FA855">AR</div><div class="meta">Alba · Violín<span>19:00 · Individual</span></div><span class="pill no">No viene</span></div>
+            <div class="sc-title">Cobros</div>
+            <div class="row"><div class="av" style="background:#171433">€</div><div class="meta">Factura enviada<span>Por WhatsApp · nº correlativo</span></div><span class="pill ok">Pagado</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="float f1"><span class="ic" style="background:#E2F6EA">✅</span>Lucía confirma la clase</div>
+      <div class="float f2"><span class="ic" style="background:#FFF1DB">🧾</span>Factura enviada por WhatsApp</div>
+    </div>
+  </div>
+</header>
+
+<section class="pain reveal">
+  <div class="wrap center">
+    <span class="eyebrow" style="color:var(--amber)">¿Te suena?</span>
+    <h2>Das clases de música.<br>Y acabas haciendo de contable.</h2>
+    <p class="sub">La mayoría de escuelas lo llevan con libretas, Excel y mil chats de WhatsApp. Funciona… hasta que no.</p>
+    <div class="pain-grid">
+      <div class="pain-card"><div class="x">📒</div><b>¿Quién ha pagado este mes?</b><p>Repasas la libreta, el banco y los mensajes. Cada mes, otra vez.</p></div>
+      <div class="pain-card"><div class="x">🪑</div><b>Clases con la silla vacía</b><p>El alumno no avisa. El profesor espera. Tú pierdes la hora.</p></div>
+      <div class="pain-card"><div class="x">🧮</div><b>Calcular lo de cada profesor</b><p>Porcentajes, clases sueltas, faltas… y siempre con miedo a equivocarte.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="funciones">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Qué hace Batuta</span>
+      <h2>Todo lo de tu escuela, en un sitio</h2>
+      <p class="sub">No es un programa genérico adaptado. Está pensada desde el primer día para una escuela de música.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat reveal"><div class="ic" style="background:var(--violet-soft)">👩‍🎓</div><h3>Alumnos por profesor</h3><p>Cada alumno con su instrumento, su profesor y si va a clase individual o grupal. Lo encuentras en segundos.</p></div>
+      <div class="feat reveal"><div class="ic" style="background:#FFF1DB">🧾</div><h3>Facturas por WhatsApp</h3><p>Marcas el pago y mandas la factura al padre o madre con un toque. Numeración correlativa automática.</p></div>
+      <div class="feat reveal"><div class="ic" style="background:#E2F6EA">✅</div><h3>Confirmación de clase</h3><p>El día antes, recordatorio por WhatsApp con un enlace: «Asistiré» o «No asistiré». Tú lo ves en la app.</p></div>
+      <div class="feat reveal"><div class="ic" style="background:#E6F0FF">📅</div><h3>Calendario que se repite</h3><p>Las clases semanales se crean solas cada mes. Las clases sueltas, aparte y sin líos.</p></div>
+      <div class="feat reveal"><div class="ic" style="background:#FDE7E7">💶</div><h3>Pago a profesores, calculado</h3><p>Cada profesor con su porcentaje. La app te dice cuánto le toca y qué parte es de la escuela.</p></div>
+      <div class="feat reveal"><div class="ic" style="background:#F2EEE6">🎹</div><h3>Portal del profesor</h3><p>Cada profesor entra con su código y ve sus alumnos, sus clases y lo que va a cobrar. Nada más.</p></div>
+      <div class="feat reveal"><div class="ic" style="background:var(--violet-soft)">🌐</div><h3>Web de tu escuela incluida</h3><p>Una web bonita con tu horario, tus instrumentos, reseñas y botón de WhatsApp. Con tu propio dominio.</p></div>
+      <div class="feat reveal"><div class="ic" style="background:#E2F6EA">📲</div><h3>Se instala en el móvil</h3><p>Se abre desde el navegador y se añade a la pantalla de inicio como una app más. Sin tiendas.</p></div>
+      <div class="feat reveal"><div class="ic" style="background:#FFF1DB">🔒</div><h3>Datos protegidos</h3><p>Solo tú ves los datos de tus alumnos. Las familias y profesores solo ven lo suyo, con enlace privado.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Cómo empezamos</span>
+      <h2>En marcha en pocos días</h2>
+      <p class="sub">Tú sigues dando clase. Del resto nos encargamos nosotros.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>Nos escribes</h3><p>Pulsas «Pide tu demo» y te enseñamos la app funcionando por videollamada o en persona.</p></div>
+      <div class="step reveal"><h3>La ponemos a tu nombre</h3><p>Tu logo, tus colores, tus instrumentos, tus profesores y tus alumnos. Pasamos tus datos por ti.</p></div>
+      <div class="step reveal"><h3>Empiezas a usarla</h3><p>Te explicamos todo en una sesión corta. Y si necesitas un cambio, nos escribes por WhatsApp.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap center reveal">
+    <span class="eyebrow">Para quién es</span>
+    <h2>Si enseñas música, es para ti</h2>
+    <div class="who">
+      <span>🎸 Escuelas de música</span><span>🎹 Academias de piano</span><span>🥁 Escuelas de batería</span><span>🎻 Conservatorios privados</span><span>🎤 Escuelas de canto</span><span>👶 Música para peques</span>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Preguntas</span>
+      <h2>Lo que nos suelen preguntar</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal"><summary>¿Necesito saber de informática?</summary><p>No. Si usas WhatsApp, sabes usar Batuta. Y te la dejamos montada con tus datos.</p></details>
+      <details class="reveal"><summary>¿Tengo que instalar algo?</summary><p>No. Se abre desde el navegador del móvil o del ordenador. Si quieres, la añades a la pantalla de inicio como una app.</p></details>
+      <details class="reveal"><summary>¿Y si ya lo llevo todo en Excel?</summary><p>Perfecto. Nos pasas tu Excel y pasamos tus alumnos, profesores y pagos a la app.</p></details>
+      <details class="reveal"><summary>¿Los profesores ven todo?</summary><p>No. Cada profesor solo ve sus alumnos, sus clases y lo que le toca cobrar. Los datos de la escuela son solo tuyos.</p></details>
+      <details class="reveal"><summary>¿Cuánto cuesta?</summary><p>Depende del tamaño de tu escuela. Escríbenos, te enseñamos la demo y te damos precio cerrado, sin sorpresas.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final reveal">
+  <h2>Menos papeleo. Más música.</h2>
+  <p class="sub">Te la enseñamos funcionando en una escuela de verdad. 15 minutos y sales con las ideas claras.</p>
+  <a class="btn btn-wa wa" href="#" style="font-size:17px;padding:17px 30px"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Pide tu demo por WhatsApp</a>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="y"></span> Batuta · Gestión para escuelas de música · <a class="wa" href="#" style="color:var(--violet);font-weight:600">+34 604 83 51 64</a></div>
+</footer>
+
+<a class="wa-fab wa" href="#" aria-label="Pide tu demo por WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg></a>
+
+<script>
+const WA = "34604835164";
+const MSG = "Hola, tengo una escuela de música y quiero ver la demo de Batuta.";
+const url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(MSG);
+document.querySelectorAll("a.wa").forEach(a => { a.href = url; a.target = "_blank"; a.rel = "noopener"; });
+document.getElementById("y").textContent = new Date().getFullYear();
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
