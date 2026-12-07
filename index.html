@@ -71,6 +71,25 @@ h1 em::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:10px;
 .f1{left:-60px;top:-18px}.f2{right:-40px;bottom:-14px}
 .stage{text-align:left}
 
+
+/* showcase */
+.show{padding:30px 0 76px}
+.show-grid{display:grid;grid-template-columns:1fr 250px;gap:34px;align-items:end;margin-top:40px}
+.browser{background:#fff;border-radius:18px;box-shadow:0 40px 80px -40px rgba(23,20,51,.45);border:1px solid var(--line);overflow:hidden}
+.bbar{display:flex;align-items:center;gap:7px;padding:12px 14px;background:#F3F2F8;border-bottom:1px solid var(--line)}
+.bbar i{width:11px;height:11px;border-radius:50%;background:#E3E0EC}
+.bbar span{margin-left:10px;font-size:12px;color:var(--ink2);background:#fff;border-radius:8px;padding:5px 12px;flex:1;max-width:340px}
+.browser img{display:block;width:100%;height:auto;aspect-ratio:1600/1000}
+.stabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.stabs button{font:inherit;font-weight:700;font-size:14px;border:2px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;cursor:pointer;color:var(--ink)}
+.stabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.mini{position:relative}
+.mini .phone{width:250px}
+.mini .screen{min-height:0}
+.mini img{display:block;width:100%;height:auto}
+.cap{font-size:14px;color:var(--ink2);text-align:center;margin-top:12px;font-weight:600}
+@media (max-width:900px){.show-grid{grid-template-columns:1fr}.mini{display:flex;flex-direction:column;align-items:center}}
+
 /* sections */
 section{padding:76px 0}
 .eyebrow{color:var(--violet);font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
@@ -186,6 +205,36 @@ footer{padding:36px 0 110px;text-align:center;color:var(--ink2);font-size:14px}
   </div>
 </header>
 
+
+<section class="show" id="app">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Así se ve por dentro</span>
+      <h2>Tu panel de dirección. Y el de tus profesores.</h2>
+      <p class="sub">Tú lo controlas todo desde el ordenador o el móvil. Cada profesor ve solo lo suyo.</p>
+      <div class="stabs" role="tablist">
+        <button class="on" data-img="img/admin-inicio.webp" data-cap="Resumen del mes: cobrado, pendiente y avisos">Inicio</button>
+        <button data-img="img/admin-facturas.webp" data-cap="Facturas y recordatorios de pago por WhatsApp">Facturas</button>
+        <button data-img="img/admin-clases.webp" data-cap="Calendario con confirmación de asistencia">Clases</button>
+      </div>
+    </div>
+    <div class="show-grid">
+      <div class="reveal">
+        <div class="browser">
+          <div class="bbar"><i></i><i></i><i></i><span>Panel de dirección</span></div>
+          <img id="showImg" src="img/admin-inicio.webp" alt="Panel de dirección de Batuta" width="1600" height="1000" loading="lazy">
+        </div>
+        <p class="cap" id="showCap">Resumen del mes: cobrado, pendiente y avisos</p>
+      </div>
+      <div class="mini reveal">
+        <div class="phone"><div class="screen"><img src="img/profesor.webp" alt="Vista del profesor en Batuta" width="780" height="1688" loading="lazy" style="aspect-ratio:780/1688;object-fit:cover;object-position:top;max-height:520px"></div></div>
+        <p class="cap">Vista del profesor</p>
+      </div>
+    </div>
+    <div class="center" style="margin-top:34px"><a class="btn btn-ghost" href="demo/" target="_blank" rel="noopener">▶ Pruébala tú mismo</a></div>
+  </div>
+</section>
+
 <section class="pain reveal">
   <div class="wrap center">
     <span class="eyebrow" style="color:var(--amber)">¿Te suena?</span>
@@ -278,6 +327,12 @@ const WA = "34604835164";
 const MSG = "Hola, tengo una escuela de música y quiero ver la demo de Batuta.";
 const url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(MSG);
 document.querySelectorAll("a.wa").forEach(a => { a.href = url; a.target = "_blank"; a.rel = "noopener"; });
+document.querySelectorAll(".stabs button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".stabs button").forEach(x => x.classList.toggle("on", x === b));
+  document.getElementById("showImg").src = b.dataset.img;
+  document.getElementById("showCap").textContent = b.dataset.cap;
+}));
+["img/admin-facturas.webp","img/admin-clases.webp"].forEach(u => { const i = new Image(); i.src = u; });
 document.getElementById("y").textContent = new Date().getFullYear();
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
